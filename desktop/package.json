@@ -1,0 +1,74 @@
+{
+  "name": "lol-aram-desktop",
+  "version": "0.3.0",
+  "private": true,
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "tsc && electron dist/main.js",
+    "stage": "node scripts/stage-resources.mjs",
+    "dist": "tsc && node scripts/stage-resources.mjs && electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "electron": "^35.0.0",
+    "electron-builder": "^26.18.0",
+    "typescript": "^5.7.3"
+  },
+  "productName": "LoL ARAM Assistant",
+  "description": "LoL ARAM / 海克斯大亂鬥 戰術輔助懸浮視窗",
+  "author": "LoL ARAM Assistant",
+  "build": {
+    "appId": "local.lolaram.assistant",
+    "productName": "LoL ARAM Assistant",
+    "directories": {
+      "output": "../release",
+      "buildResources": "build-resources"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "staging/backend",
+        "to": "backend",
+        "filter": [
+          "**/*",
+          "!node_modules/**"
+        ]
+      },
+      {
+        "from": "staging/backend/node_modules",
+        "to": "backend/node_modules",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "staging/frontend",
+        "to": "frontend",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "asar": true,
+    "npmRebuild": false,
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": true
+    },
+    "portable": {
+      "artifactName": "LoL-ARAM-Assistant-${version}-portable.exe"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "lol-aram-assistant",
+  "version": "0.3.0",
+  "private": true,
+  "scripts": {
+    "mvp": "npm run mvp --prefix backend",
+    "backend": "npm run dev --prefix backend",
+    "frontend": "npm run dev --prefix frontend",
+    "build:backend": "npm run build --prefix backend",
+    "build:frontend": "npm run build --prefix frontend",
+    "build:desktop": "npm run build --prefix desktop",
+    "build": "npm run build:backend && npm run build:frontend && npm run build:desktop",
+    "overlay": "npm run start --prefix desktop",
+    "test:backend": "npm test --prefix backend",
+    "start": "npm run build:frontend && npm run build:backend && node backend/dist/index.js",
+    "dist": "npm run build && npm run dist --prefix desktop"
+  }
+}
